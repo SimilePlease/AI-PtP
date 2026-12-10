@@ -105,7 +105,7 @@ A: A clear problem statement is useful, but not required. It helps to know the s
 A: Yes. That means the pipeline end to end — source systems, ingestion, processing (bronze to gold), storage, semantic layer, and on to BI and AI consumption — with governance (access, lineage, cataloguing, certification) and operations (monitoring, incidents, cost, DR) applied across every layer. Tools change — Fabric, Databricks, Snowflake, AWS — the layers stay the same.
 
 **Q32: Can we run open LLMs in-house instead of external APIs?**
-A: Yes. That is in-house inference and training: GPU server selection and sizing, open LLM model selection, and serving open-weight models on your own infrastructure — vLLM, TensorRT-LLM or llm-d with KV caching, continuous batching and tensor and pipeline parallelism — plus fine-tuning, LoRA/QLoRA and continued pre-training when a general model is not enough. A private alternative to external APIs such as OpenAI or Claude, with evaluation, operations and cost modelling.
+A: Yes. That is in-house inference: GPU server selection and sizing, open LLM model selection, and serving open-weight models on your own infrastructure — vLLM, TensorRT-LLM or llm-d with KV caching, continuous batching and tensor and pipeline parallelism. A private alternative to external APIs such as OpenAI or Claude, with evaluation, operations and cost modelling.
 
 **Q33: Can you help us buy and size GPU hardware?**
 A: Yes. That covers the hosting spectrum — external APIs, cloud-managed endpoints or purchased GPU hardware in your own tenancy — plus accelerator class, interconnect, memory and node count sized from measured workload rather than vendor claims. The same assessment weighs total cost of ownership, utilisation and cost-per-token against per-token API pricing over time.
@@ -113,10 +113,7 @@ A: Yes. That covers the hosting spectrum — external APIs, cloud-managed endpoi
 **Q34: How do you serve models with low latency and controlled cost?**
 A: With a serving stack rather than a single server: vLLM, TensorRT-LLM or llm-d as the inference engine, LeaderWorkerSet for multi-node deployments, and distributed GPU inference with prefill and decode separated, KV caching, continuous batching, and tensor and pipeline parallelism. Those are the levers that decide latency, throughput and cost-per-token, and they are tuned against measured targets.
 
-**Q35: Can you fine-tune or train a model on our own data?**
-A: Yes. The method is chosen to fit the target: prompting and retrieval first, then LoRA or QLoRA, full fine-tuning, continued pre-training or distillation — the cheapest method that meets the requirement. Training runs are treated as operations, with data curation, cluster scheduling, checkpointing, evaluation against the base model, a versioned registry and a defined retrain trigger.
-
-**Q36: Do we need AI gateways and model orchestration?**
+**Q35: Do we need AI gateways and model orchestration?**
 A: Usually, once more than one model or team is involved. An AI gateway handles routing, quotas, keys and policy; orchestration manages endpoints and versions; and reusable AI services let teams consume a capability instead of rebuilding a stack. It is the platform layer that keeps a portfolio coherent as it grows.
 
 ## Practice specifics (identity, contact, booking)

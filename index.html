@@ -337,7 +337,7 @@
       "name": "Can we run open LLMs in-house instead of external APIs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. That is in-house inference and training: GPU server selection and sizing, open LLM model selection, and serving open-weight models on your own infrastructure — vLLM, TensorRT-LLM or llm-d with KV caching, continuous batching and tensor and pipeline parallelism — plus fine-tuning, LoRA/QLoRA and continued pre-training when a general model is not enough. A private alternative to external APIs such as OpenAI or Claude, with evaluation, operations and cost modelling."
+        "text": "Yes. That is in-house inference: GPU server selection and sizing, open LLM model selection, and serving open-weight models on your own infrastructure — vLLM, TensorRT-LLM or llm-d with KV caching, continuous batching and tensor and pipeline parallelism. A private alternative to external APIs such as OpenAI or Claude, with evaluation, operations and cost modelling."
       }
     },
     {
@@ -354,14 +354,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "With a serving stack rather than a single server: vLLM, TensorRT-LLM or llm-d as the inference engine, LeaderWorkerSet for multi-node deployments, and distributed GPU inference with prefill and decode separated, KV caching, continuous batching, and tensor and pipeline parallelism. Those are the levers that decide latency, throughput and cost-per-token, and they are tuned against measured targets."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you fine-tune or train a model on our own data?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The method is chosen to fit the target: prompting and retrieval first, then LoRA or QLoRA, full fine-tuning, continued pre-training or distillation — the cheapest method that meets the requirement. Training runs are treated as operations, with data curation, cluster scheduling, checkpointing, evaluation against the base model, a versioned registry and a defined retrain trigger."
       }
     },
     {
