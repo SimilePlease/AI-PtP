@@ -405,6 +405,20 @@ footer {
     </figure>
   </section>
 
+  <section>
+    <p class="section-label">Charging</p>
+    <h2>The tier is a playbook property</h2>
+    <p class="note">A playbook is registered once with its tier, and every run of it bills at that tier. The customer cannot reclassify a task after the fact, because the classification was fixed when the playbook was approved.</p>
+    <table>
+      <tr><th>Tier</th><th>Derived from the playbook</th><th>Index</th></tr>
+      <tr><td>Simple</td><td>one step, no tools, no human review</td><td>1&times;</td></tr>
+      <tr><td>Standard</td><td>multiple steps, tools, no human review</td><td>3&times;</td></tr>
+      <tr><td>Complex</td><td>multi-step, multiple tools, human in the loop</td><td>8&times;</td></tr>
+      <tr><td>Regulated</td><td>complex plus an evidence pack</td><td>20&times;</td></tr>
+    </table>
+    <p class="note">Billing is on verified completion: the run reached its last step and the playbook's success matrix passed. The agent never declares its own success, and a failed run is not billed.</p>
+  </section>
+
   <footer>
     <span>Agentic AI Platform</span>
     <span>Prepared December 2026</span>
