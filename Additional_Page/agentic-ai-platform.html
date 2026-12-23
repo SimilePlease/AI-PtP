@@ -440,13 +440,13 @@ footer {
     <h2>The six dimensions a playbook must serve</h2>
     <p class="note">Every playbook, or group of playbooks, declares which of these six it serves and sets a measurable target for each. Not all six apply to every playbook.</p>
     <table>
-      <tr><th>Dimension</th><th>Question</th><th>Measured as</th></tr>
-      <tr><td>Revenue</td><td>did it generate or protect revenue</td><td>attributed revenue, conversion, retained accounts</td></tr>
-      <tr><td>Cost</td><td>did it reduce optional cost</td><td>cost per transaction, hours removed, rework avoided</td></tr>
-      <tr><td>Adoption</td><td>did it improve digital adoption</td><td>digital share, active users, channel shift</td></tr>
-      <tr><td>Compliance</td><td>did it satisfy a regulatory obligation</td><td>control evidenced, audit finding closed, SLA met</td></tr>
-      <tr><td>Sustainability</td><td>is it durable</td><td>run cost per task trend, model efficiency</td></tr>
-      <tr><td>Velocity</td><td>did it make things faster</td><td>cycle time, time-to-decision, queue age</td></tr>
+      <tr><th>Dimension</th><th>Question</th><th>Measured as</th><th>Formula</th></tr>
+      <tr><td>Revenue</td><td>did it generate or protect revenue</td><td>attributed revenue, conversion, retained accounts</td><td>conversions &times; margin + retained accounts &times; annual value</td></tr>
+      <tr><td>Cost</td><td>did it reduce optional cost</td><td>cost per transaction, hours removed, rework avoided</td><td>(manual cost per task &minus; platform cost per task) &times; volume</td></tr>
+      <tr><td>Adoption</td><td>did it improve digital adoption</td><td>digital share, active users, channel shift</td><td>shifted transactions &times; (manual cost &minus; digital cost) &minus; migration investment</td></tr>
+      <tr><td>Compliance</td><td>did it satisfy a regulatory obligation</td><td>control evidenced, audit finding closed, SLA met</td><td>findings avoided &times; cost per finding + penalties avoided</td></tr>
+      <tr><td>Sustainability</td><td>is it durable</td><td>run cost per task trend, model efficiency</td><td>(cost per task, period start &minus; period end) &times; volume</td></tr>
+      <tr><td>Velocity</td><td>did it make things faster</td><td>cycle time, time-to-decision, queue age</td><td>(cycle time before &minus; after) &times; volume &times; loaded rate</td></tr>
     </table>
     <p class="note">Run criteria decide billing; value criteria are reported per period. You bill on the run, and report the six dimensions so the playbook's value is visible at renewal.</p>
   </section>
