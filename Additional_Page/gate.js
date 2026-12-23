@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var PASS_HASH = '5fb7f3b4a0d14a82b75751a1b8d08c49ee79f73b92020c354a74b9322d8d8d1e';
+  var PASS_HASH = '69c91328e78059944fbd1c95ff1d42a817c0a2867ea038de75c0246e4b8f338d';
   var STORE_KEY = 'ap-unlocked';
 
   try {
