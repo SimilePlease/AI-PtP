@@ -451,6 +451,22 @@ footer {
     <p class="note">Run criteria decide billing; value criteria are reported per period. You bill on the run, and report the six dimensions so the playbook's value is visible at renewal.</p>
   </section>
 
+  <section>
+    <p class="section-label">Charging &middot; baseline</p>
+    <h2>One playbook, one baseline</h2>
+    <p class="note">The baseline is what the task cost before the playbook existed, measured from the customer's own system timestamps and frozen at the playbook's registration. It is set per playbook, per dimension: a playbook serving cost and compliance carries a cost baseline and a compliance baseline, each from its own dataset. Groups of playbooks report a roll-up; they never carry a price.</p>
+    <table>
+      <tr><th>Component</th><th>What it is</th><th>Where the number comes from</th></tr>
+      <tr><td>Handle time</td><td>minutes per task, p50 not p95</td><td>case created to closed timestamps, last 90 days</td></tr>
+      <tr><td>Loaded rate</td><td>salary, benefits, overhead, tooling per hour</td><td>finance's standard rate card, not salary alone</td></tr>
+      <tr><td>Rework</td><td>share of cases reopened or corrected</td><td>reopen rate &times; handle time</td></tr>
+      <tr><td>Escalation</td><td>share escalated to a senior</td><td>escalation rate &times; senior handle time and rate</td></tr>
+      <tr><td>QA share</td><td>checking cost the task incurs</td><td>sampling rate &times; checker time</td></tr>
+      <tr><td>Licence share</td><td>per-task amortisation of the seat the human needed</td><td>licence cost &divide; tasks per month</td></tr>
+    </table>
+    <p class="note">The price is capped by the baseline of the dimension being claimed: the customer always pays less than the manual cost, and we never price below our own. Two cases have no baseline &mdash; a new task with no manual predecessor prices cost-plus, and a revenue playbook prices as a contracted share of attributed outcome. Re-baselining happens only at renewal or a playbook version bump.</p>
+  </section>
+
   <footer>
     <span>Agentic AI Platform</span>
     <span>Prepared December 2026</span>
