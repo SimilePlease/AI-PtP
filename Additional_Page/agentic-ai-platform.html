@@ -252,7 +252,7 @@ footer {
 
   <div class="meta">
     <span><b>Components</b> 13</span>
-    <span><b>Layers</b> 8</span>
+    <span><b>Zones</b> 3</span>
     <span><b>Cross-cutting</b> 5</span>
     <span><b>Registered</b> 11</span>
   </div>
@@ -263,9 +263,9 @@ footer {
 
     <figure class="figure">
       <div class="scroll-x">
-        <svg viewBox="0 0 1060 900" role="img" aria-labelledby="archTitle archDesc">
+        <svg viewBox="0 0 1060 800" role="img" aria-labelledby="archTitle archDesc">
           <title id="archTitle">Agentic AI platform architecture</title>
-          <desc id="archDesc">Eight layers stacked from client to outbound guardrail, each feeding the next, with model as a service outside the platform supplying the models layer, and four cross-cutting concerns in a band on the right.</desc>
+          <desc id="archDesc">Three zones: edge with gateway and both guardrails, an agent runtime panel holding the orchestrator and the capabilities it calls, and a models panel. Model as a service sits outside and supplies the models panel. Five cross-cutting concerns run in a band beneath.</desc>
 
           <defs>
             <marker id="arw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -277,104 +277,126 @@ footer {
           </defs>
 
           <g font-family="ui-monospace, Menlo, monospace" font-size="9" letter-spacing="0.08em" fill="var(--ink-soft)">
-            <text x="0" y="74">ENTRY</text>
-            <text x="0" y="172">EDGE</text>
-            <text x="0" y="270">ORCHESTRATION</text>
-            <text x="0" y="368">PLAYBOOK</text>
-            <text x="0" y="466">CONTEXT</text>
-            <text x="0" y="564">MODELS</text>
-            <text x="0" y="662">TOOLS</text>
-            <text x="0" y="760">EGRESS</text>
-            <text x="0" y="858">EXTERNAL</text>
+            <text x="20" y="32">EDGE</text>
+            <text x="260" y="32">AGENT RUNTIME</text>
+            <text x="810" y="32">MODELS</text>
+            <text x="20" y="382">CLIENT</text>
+            <text x="810" y="502">EXTERNAL</text>
+            <text x="20" y="612">CROSS-CUTTING</text>
           </g>
 
-          <g fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arw)">
-            <path d="M400 96 V 134"/>
-            <path d="M400 194 V 232"/>
-            <path d="M400 292 V 330"/>
-            <path d="M400 390 V 428"/>
-            <path d="M400 488 V 526"/>
-            <path d="M400 586 V 624"/>
-            <path d="M400 684 V 722"/>
-          </g>
-
-          <path d="M700 852 H 718 V 558 H 704" fill="none" stroke="var(--p4)" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arwd)"/>
+          <rect x="20" y="40" width="210" height="310" rx="4" fill="none" stroke="var(--rule)" stroke-width="1.2"/>
+          <rect x="260" y="40" width="520" height="440" rx="4" fill="none" stroke="var(--rule)" stroke-width="1.2"/>
+          <rect x="810" y="40" width="230" height="440" rx="4" fill="none" stroke="var(--rule)" stroke-width="1.2"/>
+          <rect x="20" y="620" width="1020" height="160" rx="4" fill="var(--p4-wash)" stroke="var(--p4)" stroke-width="1.2"/>
 
           <g fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4">
-            <rect x="100" y="40" width="600" height="56" rx="4"/>
-            <rect x="100" y="138" width="600" height="56" rx="4"/>
-            <rect x="100" y="236" width="600" height="56" rx="4"/>
-            <rect x="100" y="334" width="600" height="56" rx="4"/>
-            <rect x="100" y="432" width="600" height="56" rx="4"/>
-            <rect x="100" y="530" width="600" height="56" rx="4"/>
-            <rect x="100" y="628" width="600" height="56" rx="4"/>
-            <rect x="100" y="726" width="600" height="56" rx="4"/>
+            <rect x="35" y="72" width="180" height="52" rx="4"/>
+            <rect x="35" y="142" width="180" height="52" rx="4"/>
+            <rect x="35" y="212" width="180" height="52" rx="4"/>
+            <rect x="20" y="390" width="210" height="64" rx="4"/>
+            <rect x="275" y="72" width="490" height="56" rx="4"/>
+            <rect x="275" y="152" width="235" height="56" rx="4"/>
+            <rect x="530" y="152" width="235" height="56" rx="4"/>
+            <rect x="275" y="232" width="235" height="56" rx="4"/>
+            <rect x="530" y="232" width="235" height="56" rx="4"/>
+            <rect x="275" y="312" width="235" height="56" rx="4"/>
+            <rect x="530" y="312" width="235" height="56" rx="4"/>
+            <rect x="825" y="72" width="200" height="56" rx="4"/>
+            <rect x="825" y="152" width="200" height="56" rx="4"/>
+            <rect x="825" y="232" width="200" height="56" rx="4"/>
+            <rect x="825" y="312" width="200" height="56" rx="4"/>
           </g>
 
-          <rect x="100" y="824" width="600" height="56" rx="4" fill="var(--p4-wash)" stroke="var(--p4)" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <rect x="810" y="510" width="230" height="64" rx="4" fill="var(--p4-wash)" stroke="var(--p4)" stroke-width="1.4" stroke-dasharray="5 4"/>
 
-          <rect x="740" y="40" width="300" height="842" rx="4" fill="var(--p4-wash)" stroke="var(--p4)" stroke-width="1.2"/>
+          <g fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arw)">
+            <path d="M90 388 V 354"/>
+            <path d="M230 98 H 256"/>
+            <path d="M260 240 H 234"/>
+            <path d="M780 98 H 806"/>
+          </g>
+          <path d="M160 266 V 386" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arw)"/>
+          <path d="M925 508 V 484" fill="none" stroke="var(--p4)" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arwd)"/>
+
+          <g font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">
+            <text x="47" y="94">API gateway</text>
+            <text x="47" y="164">Guardrail &mdash; inbound</text>
+            <text x="47" y="234">Guardrail &mdash; outbound</text>
+            <text x="32" y="416">Client / channel</text>
+            <text x="287" y="94">Agent orchestrator</text>
+            <text x="287" y="174">Agent</text>
+            <text x="542" y="174">Playbook</text>
+            <text x="287" y="254">Context window</text>
+            <text x="542" y="254">RAG</text>
+            <text x="287" y="334">MCP tools</text>
+            <text x="542" y="334">Connectors</text>
+            <text x="837" y="94">Model classifier</text>
+            <text x="837" y="174">LLM</text>
+            <text x="837" y="254">Scheduler</text>
+            <text x="837" y="334">vLLM</text>
+            <text x="822" y="534">Model as a service</text>
+          </g>
+
+          <g font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="11" fill="var(--ink-soft)">
+            <text x="47" y="112">auth, rate limit, routing</text>
+            <text x="47" y="182">prompt and input screening</text>
+            <text x="47" y="252">response screening</text>
+            <text x="32" y="434">web, mobile, voice, partner API</text>
+            <text x="287" y="112">planning, delegation, human in the loop</text>
+            <text x="287" y="192">task execution, tool use</text>
+            <text x="542" y="192">steps the system builds and updates</text>
+            <text x="287" y="272">prompt builder and memory</text>
+            <text x="542" y="272">retrieval over your own data</text>
+            <text x="287" y="352">typed tool calls</text>
+            <text x="542" y="352">systems of record</text>
+            <text x="837" y="112">route by task</text>
+            <text x="837" y="192">reasoning</text>
+            <text x="837" y="272">queue by priority</text>
+            <text x="837" y="352">serving runtime</text>
+            <text x="822" y="552">supplies the models panel</text>
+          </g>
+
+          <g font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="11" fill="var(--ink-soft)">
+            <text x="275" y="404">The orchestrator calls any capability, in any order.</text>
+            <text x="275" y="422">Nothing inside this panel is a step after another.</text>
+            <text x="825" y="404">A pipeline inside the panel:</text>
+            <text x="825" y="422">classify, then serve.</text>
+          </g>
+
           <g stroke="var(--p4)" stroke-width="1" opacity="0.45">
-            <path d="M760 250 H 1020"/>
-            <path d="M760 420 H 1020"/>
-            <path d="M760 590 H 1020"/>
-            <path d="M760 760 H 1020"/>
+            <path d="M228 640 V 760"/>
+            <path d="M434 640 V 760"/>
+            <path d="M640 640 V 760"/>
+            <path d="M846 640 V 760"/>
           </g>
 
           <g font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">
-            <text x="112" y="64">Client / channel</text>
-            <text x="112" y="162">API gateway &rarr; Guardrail &mdash; inbound</text>
-            <text x="112" y="260">Agent orchestrator &rarr; Agent</text>
-            <text x="112" y="358">Playbook</text>
-            <text x="112" y="456">Context window &rarr; RAG</text>
-            <text x="112" y="554">Model classifier &rarr; LLM &rarr; Scheduler &rarr; vLLM</text>
-            <text x="112" y="652">MCP tools &rarr; Connectors</text>
-            <text x="112" y="750">Guardrail &mdash; outbound</text>
-            <text x="112" y="848">Model as a service</text>
-          </g>
-
-          <g font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="11" fill="var(--ink-soft)">
-            <text x="112" y="82">web, mobile, voice, partner API</text>
-            <text x="112" y="180">auth, rate limit, routing &rarr; prompt and input screening</text>
-            <text x="112" y="278">planning, delegation, human in the loop &rarr; task execution, tool use</text>
-            <text x="112" y="376">steps the system builds and updates; the agent executes them</text>
-            <text x="112" y="474">prompt builder and memory &rarr; retrieval over your own data</text>
-            <text x="112" y="572">route by task, queue by priority, serve from our infrastructure</text>
-            <text x="112" y="670">typed tool calls &rarr; systems of record</text>
-            <text x="112" y="768">response screening, then back to the client</text>
-            <text x="112" y="866">supplies the models layer</text>
-          </g>
-
-          <g font-family="ui-monospace, Menlo, monospace" font-size="9" letter-spacing="0.08em" fill="var(--p4)">
-            <text x="760" y="66">CROSS-CUTTING</text>
-          </g>
-
-          <g font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">
-            <text x="760" y="130">Policies</text>
-            <text x="760" y="300">Observability</text>
-            <text x="760" y="470">Eval / quality</text>
-            <text x="760" y="640">Operational platform</text>
-            <text x="760" y="810">Platform registry</text>
+            <text x="32" y="664">Policies</text>
+            <text x="238" y="664">Observability</text>
+            <text x="444" y="664">Eval / quality</text>
+            <text x="650" y="664">Operational platform</text>
+            <text x="856" y="664">Platform registry</text>
           </g>
           <g font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="11" fill="var(--ink-soft)">
-            <text x="760" y="150">governance, compliance,</text>
-            <text x="760" y="166">security</text>
-            <text x="760" y="320">traces, metrics, cost</text>
-            <text x="760" y="490">scoring, regression, drift</text>
-            <text x="760" y="660">deploy, scale, run</text>
-            <text x="760" y="830">tools, playbooks, agents,</text>
-            <text x="760" y="846">models, policies</text>
+            <text x="32" y="686">governance, compliance,</text>
+            <text x="32" y="702">security</text>
+            <text x="238" y="686">traces, metrics, cost</text>
+            <text x="444" y="686">scoring, regression, drift</text>
+            <text x="650" y="686">deploy, scale, run</text>
+            <text x="856" y="686">tools, playbooks, agents,</text>
+            <text x="856" y="702">models, policies</text>
           </g>
           <g font-family="ui-monospace, Menlo, monospace" font-size="9" letter-spacing="0.06em" fill="var(--p4)">
-            <text x="760" y="200">APPLIES TO ALL LAYERS</text>
-            <text x="760" y="370">EVERY CALL, EVERY AGENT</text>
-            <text x="760" y="540">BEFORE AND AFTER RELEASE</text>
-            <text x="760" y="710">THE PLATFORM UNDERNEATH</text>
-            <text x="760" y="878">THE RECORD OF TRUTH</text>
+            <text x="32" y="740">APPLIES TO ALL ZONES</text>
+            <text x="238" y="740">EVERY CALL, EVERY AGENT</text>
+            <text x="444" y="740">BEFORE AND AFTER RELEASE</text>
+            <text x="650" y="740">THE PLATFORM UNDERNEATH</text>
+            <text x="856" y="740">THE RECORD OF TRUTH</text>
           </g>
         </svg>
       </div>
-      <figcaption>Eight layers stacked down the middle, each feeding the next. Five cross-cutting concerns in the band on the right. Model as a service sits outside the platform and supplies the models layer over the dashed path.</figcaption>
+      <figcaption>Three zones and one external system. The orchestrator calls any capability in the runtime panel, in any order &mdash; nothing inside it is a step after another. Five cross-cutting concerns run in the band beneath.</figcaption>
     </figure>
   </section>
 
