@@ -148,6 +148,14 @@ h2 {
   color: var(--ink-soft);
   max-width: 70ch;
 }
+.bullets {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+.bullets li { margin: 0; }
 
 table {
   width: 100%;
@@ -422,11 +430,9 @@ footer {
   <section>
     <p class="section-label">Charging &middot; freeze</p>
     <h2>The matrix is frozen and linked to the playbook</h2>
-    <div class="cards">
-      <div class="comp"><i>LINKED</i><b>One artefact</b><span>the matrix is a property of the playbook, not a separate document</span></div>
-      <div class="comp"><i>FROZEN</i><b>Immutable once done</b><span>approved matrices cannot be edited in place</span></div>
-      <div class="comp"><i>VERSIONED</i><b>Change means a new version</b><span>a new version needs a commercial approver, and the receipt names it</span></div>
-    </div>
+    <ul class="bullets">
+      <li>Frozen once approved: the matrix is a playbook property, and any change needs a new version and a commercial approver.</li>
+    </ul>
   </section>
 
   <footer>
