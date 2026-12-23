@@ -253,7 +253,7 @@ footer {
   <div class="meta">
     <span><b>Components</b> 13</span>
     <span><b>Zones</b> 3</span>
-    <span><b>Cross-cutting</b> 5</span>
+    <span><b>Cross-cutting</b> 6</span>
   </div>
 
   <section>
@@ -264,7 +264,7 @@ footer {
       <div class="scroll-x">
         <svg viewBox="0 0 1060 800" role="img" aria-labelledby="archTitle archDesc">
           <title id="archTitle">Agentic AI platform architecture</title>
-          <desc id="archDesc">Three zones: edge with gateway and both guardrails, an agent runtime panel holding the orchestrator and the capabilities it calls, and a models panel. Model as a service sits outside and supplies the models panel. Five cross-cutting concerns run in a band beneath.</desc>
+          <desc id="archDesc">Three zones: edge with gateway and both guardrails, an agent runtime panel holding the orchestrator and the capabilities it calls, and a models panel. Model as a service sits outside and supplies the models panel. Six cross-cutting concerns run in a band beneath.</desc>
 
           <defs>
             <marker id="arw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -364,38 +364,44 @@ footer {
           </g>
 
           <g stroke="var(--p4)" stroke-width="1" opacity="0.45">
-            <path d="M228 640 V 760"/>
-            <path d="M434 640 V 760"/>
-            <path d="M640 640 V 760"/>
-            <path d="M846 640 V 760"/>
+            <path d="M190 640 V 760"/>
+            <path d="M360 640 V 760"/>
+            <path d="M530 640 V 760"/>
+            <path d="M700 640 V 760"/>
+            <path d="M870 640 V 760"/>
           </g>
 
           <g font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">
-            <text x="32" y="664">Policies</text>
-            <text x="238" y="664">Observability</text>
-            <text x="444" y="664">Eval / quality</text>
-            <text x="650" y="664">Operational platform</text>
-            <text x="856" y="664">Platform registry</text>
+            <text x="32" y="656">Policies</text>
+            <text x="202" y="656">Playbook and</text>
+            <text x="202" y="672">success matrix</text>
+            <text x="372" y="656">Eval / quality</text>
+            <text x="542" y="656">Observability</text>
+            <text x="712" y="656">Operational platform</text>
+            <text x="882" y="656">Platform registry</text>
           </g>
           <g font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="11" fill="var(--ink-soft)">
-            <text x="32" y="686">governance, compliance,</text>
-            <text x="32" y="702">security</text>
-            <text x="238" y="686">traces, metrics, cost</text>
-            <text x="444" y="686">scoring, regression, drift</text>
-            <text x="650" y="686">deploy, scale, run</text>
-            <text x="856" y="686">tools, playbooks, agents,</text>
-            <text x="856" y="702">models, policies</text>
+            <text x="32" y="694">governance, compliance,</text>
+            <text x="32" y="710">security</text>
+            <text x="202" y="694">steps, and the pass criteria</text>
+            <text x="202" y="710">that decides completion</text>
+            <text x="372" y="694">scoring, regression, drift</text>
+            <text x="542" y="694">traces, metrics, cost</text>
+            <text x="712" y="694">deploy, scale, run</text>
+            <text x="882" y="694">tools, playbooks, agents,</text>
+            <text x="882" y="710">models, policies</text>
           </g>
           <g font-family="ui-monospace, Menlo, monospace" font-size="9" letter-spacing="0.06em" fill="var(--p4)">
-            <text x="32" y="740">APPLIES TO ALL ZONES</text>
-            <text x="238" y="740">EVERY CALL, EVERY AGENT</text>
-            <text x="444" y="740">BEFORE AND AFTER RELEASE</text>
-            <text x="650" y="740">THE PLATFORM UNDERNEATH</text>
-            <text x="856" y="740">THE RECORD OF TRUTH</text>
+            <text x="32" y="750">APPLIES TO ALL ZONES</text>
+            <text x="202" y="750">THE UNIT OF BILLING</text>
+            <text x="372" y="750">BEFORE AND AFTER RELEASE</text>
+            <text x="542" y="750">EVERY CALL, EVERY AGENT</text>
+            <text x="712" y="750">THE PLATFORM UNDERNEATH</text>
+            <text x="882" y="750">THE RECORD OF TRUTH</text>
           </g>
         </svg>
       </div>
-      <figcaption>Three zones and one external system. The orchestrator calls any capability in the runtime panel, in any order &mdash; nothing inside it is a step after another. Five cross-cutting concerns run in the band beneath.</figcaption>
+      <figcaption>Three zones and one external system. The orchestrator calls any capability in the runtime panel, in any order &mdash; nothing inside it is a step after another. Six cross-cutting concerns run in the band beneath.</figcaption>
     </figure>
   </section>
 
