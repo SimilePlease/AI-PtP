@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentic AI Platform — Architecture</title>
-<meta name="description" content="Architecture of the agentic AI platform: thirteen components from API gateway to model as a service, with playbooks, policies, observability, evaluation and the operational platform running across all of them.">
+<title>Agentic AI charging mechanism — Architecture</title>
+<meta name="description" content="Architecture of the agentic AI charging mechanism: thirteen components from API gateway to model as a service, with playbooks, policies, observability, evaluation and the operational platform running across all of them.">
 <style>
 :root {
   --bg: #f6f8fb;
@@ -255,7 +255,7 @@ footer {
   <a class="back" href="telco-product-catalogue.html">&#8592; Catalogue</a>
 
   <p class="eyebrow">Pillar 04 &middot; Branch a</p>
-  <h1>Agentic AI Platform</h1>
+  <h1>Agentic AI charging mechanism</h1>
   <p class="lede">Agents that act on the customer's behalf, assembled from thirteen components and run inside the country.</p>
 
   <div class="meta">
@@ -271,7 +271,7 @@ footer {
     <figure class="figure">
       <div class="scroll-x">
         <svg viewBox="0 0 1060 800" role="img" aria-labelledby="archTitle archDesc">
-          <title id="archTitle">Agentic AI platform architecture</title>
+          <title id="archTitle">Agentic AI charging mechanism architecture</title>
           <desc id="archDesc">Three zones: edge with gateway and both guardrails, an agent runtime panel holding the orchestrator and the capabilities it calls, and a models panel. Model as a service sits outside and supplies the models panel. Six cross-cutting concerns run in a band beneath.</desc>
 
           <defs>
@@ -441,12 +441,12 @@ footer {
     <p class="note">Every playbook, or group of playbooks, declares which of these six it serves and sets a measurable target for each. Not all six apply to every playbook.</p>
     <table>
       <tr><th>Dimension</th><th>Question</th><th>Measured as</th><th>Formula</th></tr>
-      <tr><td>Revenue</td><td>did it generate or protect revenue</td><td>attributed revenue, conversion, retained accounts</td><td>conversions &times; margin + retained accounts &times; annual value</td></tr>
-      <tr><td>Cost</td><td>did it reduce optional cost</td><td>cost per transaction, hours removed, rework avoided</td><td>(manual cost per task &minus; platform cost per task) &times; volume</td></tr>
-      <tr><td>Adoption</td><td>did it improve digital adoption</td><td>digital share, active users, channel shift</td><td>shifted transactions &times; (manual cost &minus; digital cost) &minus; migration investment</td></tr>
-      <tr><td>Compliance</td><td>did it satisfy a regulatory obligation</td><td>control evidenced, audit finding closed, SLA met</td><td>findings avoided &times; cost per finding + penalties avoided</td></tr>
-      <tr><td>Sustainability</td><td>is it durable</td><td>run cost per task trend, model efficiency</td><td>(cost per task, period start &minus; period end) &times; volume</td></tr>
-      <tr><td>Velocity</td><td>did it make things faster</td><td>cycle time, time-to-decision, queue age</td><td>(cycle time before &minus; after) &times; volume &times; loaded rate</td></tr>
+      <tr><td>Revenue</td><td>did it generate or protect revenue</td><td>attributed revenue, conversion, retained accounts</td><td>contracted share of attributed outcome</td></tr>
+      <tr><td>Cost</td><td>did it reduce optional cost</td><td>cost per transaction, hours removed, rework avoided</td><td>(handle time &times; loaded rate) + rework + escalation + QA share + licence share</td></tr>
+      <tr><td>Adoption</td><td>did it improve digital adoption</td><td>digital share, active users, channel shift</td><td>its own baseline vs actual</td></tr>
+      <tr><td>Compliance</td><td>did it satisfy a regulatory obligation</td><td>control evidenced, audit finding closed, SLA met</td><td>its own baseline vs actual</td></tr>
+      <tr><td>Sustainability</td><td>is it durable</td><td>run cost per task trend, model efficiency</td><td>its own baseline vs actual</td></tr>
+      <tr><td>Velocity</td><td>did it make things faster</td><td>cycle time, time-to-decision, queue age</td><td>its own baseline vs actual</td></tr>
     </table>
     <p class="note">Run criteria decide billing; value criteria are reported per period. You bill on the run, and report the six dimensions so the playbook's value is visible at renewal.</p>
   </section>
@@ -468,7 +468,7 @@ footer {
   </section>
 
   <footer>
-    <span>Agentic AI Platform</span>
+    <span>Agentic AI charging mechanism</span>
     <span>Prepared December 2026</span>
   </footer>
 
