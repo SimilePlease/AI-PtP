@@ -254,7 +254,6 @@ footer {
     <span><b>Components</b> 13</span>
     <span><b>Zones</b> 3</span>
     <span><b>Cross-cutting</b> 5</span>
-    <span><b>Registered</b> 11</span>
   </div>
 
   <section>
@@ -398,37 +397,6 @@ footer {
       </div>
       <figcaption>Three zones and one external system. The orchestrator calls any capability in the runtime panel, in any order &mdash; nothing inside it is a step after another. Five cross-cutting concerns run in the band beneath.</figcaption>
     </figure>
-  </section>
-
-  <section>
-    <p class="section-label">Playbook</p>
-    <h2>The steps a task needs</h2>
-    <div class="cards">
-      <div class="comp"><i>BUILT</i><b>The system writes it</b><span>steps are assembled from the task, not hand-authored</span></div>
-      <div class="comp"><i>UPDATED</i><b>It keeps current</b><span>revised as tools, data and outcomes change</span></div>
-      <div class="comp"><i>EXECUTED</i><b>The agent runs it</b><span>follows the steps and calls the right tools at each one</span></div>
-    </div>
-    <p class="note">The playbook sits between the orchestrator and the agent: the orchestrator decides what the task is, the playbook says which steps complete it, and the agent executes them through MCP tools.</p>
-  </section>
-
-  <section>
-    <p class="section-label">Inventory</p>
-    <h2>What the platform keeps a register of</h2>
-    <p class="note">Every object the platform can act with is registered before it is used. The register is the record of truth: if something is not in it, the platform will not call it, run it or admit it.</p>
-    <table>
-      <tr><th>Registered</th><th>What it holds</th><th>Why it matters</th></tr>
-      <tr><td>Tools and connectors</td><td>name, system of record, endpoint, scope, owner, status</td><td>an unregistered tool cannot be called</td></tr>
-      <tr><td>Playbooks</td><td>name, task, step list, version, owner, last updated</td><td>the steps a task needs, and which version ran</td></tr>
-      <tr><td>Agents</td><td>name, sponsor, purpose, scope, state</td><td>attribution and the kill switch</td></tr>
-      <tr><td>Models</td><td>name, class, version, endpoint, eval score</td><td>routing and regression detection</td></tr>
-      <tr><td>Prompts and templates</td><td>template, version, owner, approved use</td><td>prompt drift is a behaviour change</td></tr>
-      <tr><td>Data and RAG indexes</td><td>source, freshness, classification, retention</td><td>retrieval inherits the data's sensitivity</td></tr>
-      <tr><td>Policies</td><td>rule, layers it applies to, owner, review date</td><td>the guardrail has something to enforce</td></tr>
-      <tr><td>Evaluations</td><td>suite, threshold, last run, result</td><td>quality is a gate, not a report</td></tr>
-      <tr><td>Deployments</td><td>environment, version set, region, rollback point</td><td>what is running where, and how to undo it</td></tr>
-      <tr><td>Credentials</td><td>reference and rotation date, never the secret</td><td>the broker holds the secret, the register holds the pointer</td></tr>
-      <tr><td>Receipts</td><td>who acted, on whose behalf, which playbook, which tools</td><td>the audit trail an auditor asks for</td></tr>
-    </table>
   </section>
 
   <footer>
