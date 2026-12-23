@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Identity &amp; Certificate Issuer</title>
+<meta name="description" content="How the AI agent identity and certificate issuer is structured: identity versus certificate, four layers, five lifecycle states, and where the trust root sits.">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --ink: #0d1520;
+  --ink-soft: #55616f;
+  --rule: #e1e7ef;
+  --accent: #1a56db;
+  --accent-wash: #eaf0fd;
+  --p4: #b45309;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1017;
+    --surface: #121a24;
+    --ink: #e9eff7;
+    --ink-soft: #9aa9bb;
+    --rule: #1f2b39;
+    --accent: #7ba3ff;
+    --accent-wash: #16233a;
+    --p4: #f0b45f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1017;
+  --surface: #121a24;
+  --ink: #e9eff7;
+  --ink-soft: #9aa9bb;
+  --rule: #1f2b39;
+  --accent: #7ba3ff;
+  --accent-wash: #16233a;
+  --p4: #f0b45f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding-inline: 24px;
+  padding-block: 56px 96px;
+}
+@media (max-width: 480px) {
+  .wrap { padding-inline: 18px; padding-block: 36px 64px; }
+}
+
+p { margin: 0; }
+a { color: var(--accent); }
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+}
+.back:hover { color: var(--accent); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p4);
+  margin: 0 0 14px;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin: 0 0 16px;
+}
+.lede {
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.meta span { display: inline-flex; gap: 8px; }
+.meta b { font-weight: 500; color: var(--ink); }
+
+section { margin-top: 56px; }
+section > * + * { margin-top: 18px; }
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+}
+.note {
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 68ch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+  background: var(--accent-wash);
+}
+td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+td { color: var(--ink-soft); }
+
+.states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.state {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+  padding: 14px 16px;
+}
+.state b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.state span { font-size: 14px; color: var(--ink-soft); }
+.state.s4 { border-top-color: var(--p4); }
+.state.s5 { border-top-color: var(--rule); }
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.option {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  padding: 16px 18px;
+}
+.option .tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 6px;
+}
+.option b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.option span { font-size: 14px; color: var(--ink-soft); }
+.option.pick { border-color: var(--accent); background: var(--accent-wash); }
+
+footer {
+  margin-top: 72px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+</style>
+</head>
+<body>
+<script src="gate.js"></script>
+<div class="wrap">
+
+  <a class="back" href="telco-product-catalogue.html">&#8592; Catalogue</a>
+
+  <p class="eyebrow">Pillar 04 &middot; Branch d</p>
+  <h1>AI Agent Identity &amp; Certificate Issuer</h1>
+  <p class="lede">Every agent that acts needs to be known, and every action it takes needs to be provable. This is how the two are held together.</p>
+
+  <div class="meta">
+    <span><b>Two products</b> identity and certificate</span>
+    <span><b>Three tiers</b> our own, tenant, external</span>
+    <span><b>Root</b> we are the national anchor</span>
+  </div>
+
+  <section>
+    <p class="section-label">The split</p>
+    <h2>Two products in one title</h2>
+    <table>
+      <tr><th></th><th>Identity</th><th>Certificate</th></tr>
+      <tr><td>Answers</td><td>who this agent is, and on whose behalf it acts</td><td>proof it is that agent, right now</td></tr>
+      <tr><td>Object</td><td>a record with attributes and scope</td><td>a short-lived cryptographic credential</td></tr>
+      <tr><td>Lifetime</td><td>as long as the agent exists</td><td>hours, rotated continuously</td></tr>
+      <tr><td>Fails as</td><td>wrong scope granted</td><td>impersonation</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <p class="section-label">Architecture</p>
+    <h2>Four layers</h2>
+    <table>
+      <tr><td>Trust root</td><td>the anchor every certificate chains to &mdash; ours, or a national root we sit under</td></tr>
+      <tr><td>Issuing CA</td><td>signs agent certificates</td></tr>
+      <tr><td>Identity registry</td><td>agent, owner, purpose and scope, held as the record of truth</td></tr>
+      <tr><td>Enforcement point</td><td>mutual TLS and token checks at every call, in the customer's gateway</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <p class="section-label">Lifecycle</p>
+    <h2>Five states</h2>
+    <div class="states">
+      <div class="state"><b>Enrolled</b><span>agent registered, owner named, scope declared</span></div>
+      <div class="state"><b>Issued</b><span>certificate bound to a key pair, short time to live</span></div>
+      <div class="state"><b>Active</b><span>rotating on schedule, calls allowed inside scope</span></div>
+      <div class="state s4"><b>Suspended</b><span>scope pulled while the certificate stays valid</span></div>
+      <div class="state s5"><b>Revoked</b><span>certificate killed, revocation list published</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Decision</p>
+    <h2>Where the trust root sits</h2>
+    <div class="options">
+      <div class="option pick">
+        <span class="tag">Decided</span>
+        <b>We are the national root</b>
+        <span>We are the trust anchor, not a subordinate under it. Every agent certificate in the country chains to us, and nobody has to install anything because the root is already trusted. Subordinate CAs become what we issue to others, not what we are.</span>
+      </div>
+    </div>
+    <p class="note">The subordinate CA is now a product line: banks, ministries, other telcos and agent vendors take a subordinate CA under our root, and we keep the policy, the ceremony and the revocation list.</p>
+  </section>
+
+  <section>
+    <p class="section-label">Tiers</p>
+    <h2>Whose agent it is</h2>
+    <table>
+      <tr><th></th><th>Our own</th><th>Tenant</th><th>External</th></tr>
+      <tr><td>Whose</td><td>ours</td><td>a customer's, in our cloud</td><td>a third party's</td></tr>
+      <tr><td>Boundary</td><td>none crossed</td><td>tenant isolation</td><td>our perimeter</td></tr>
+      <tr><td>Admission</td><td>enrolment is enough</td><td>enrolment plus tenant scope</td><td>explicit, with a named sponsor</td></tr>
+      <tr><td>Default</td><td>active once issued</td><td>active inside its tenant only</td><td>suspended until admitted</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <p class="section-label">Guardrails</p>
+    <h2>What an agent may do</h2>
+    <p class="note">A permission is not an endpoint. It is a tuple, and every part has to be present or the grant leaks.</p>
+    <table>
+      <tr><th>Dimension</th><th>Question</th><th>Example shape</th></tr>
+      <tr><td>Verb</td><td>read, write, execute, pay, delete</td><td><code>read</code></td></tr>
+      <tr><td>Resource</td><td>which system, which object</td><td><code>customer-record</code></td></tr>
+      <tr><td>Purpose</td><td>why, from a controlled list</td><td><code>claims-triage</code></td></tr>
+      <tr><td>Data class</td><td>public, internal, personal, sensitive</td><td><code>personal</code></td></tr>
+      <tr><td>Limit</td><td>how much, how often, how much value</td><td><code>n per hour</code></td></tr>
+      <tr><td>Time</td><td>when it may act</td><td><code>business hours</code></td></tr>
+      <tr><td>On whose behalf</td><td>which end user or organisation</td><td><code>sponsor: claims-team</code></td></tr>
+    </table>
+    <p class="note">Drop purpose and it becomes a confused deputy. Drop limit and it becomes a runaway. Drop on-whose-behalf and it becomes unattributable.</p>
+  </section>
+
+  <section>
+    <p class="section-label">Guardrails &middot; never allowed</p>
+    <h2>What no grant permits</h2>
+    <div class="states">
+      <div class="state"><b>Own credentials</b><span>it could bypass the broker entirely</span></div>
+      <div class="state"><b>Widen its scope</b><span>self-escalation</span></div>
+      <div class="state"><b>Pass on more authority</b><span>confused deputy at the next hop</span></div>
+      <div class="state s4"><b>Act past its purpose</b><span>the purpose is the boundary, not a hint</span></div>
+      <div class="state s4"><b>Act after suspension</b><span>suspension must bite in seconds</span></div>
+      <div class="state s5"><b>Irreversible action</b><span>without a human threshold, no undo exists</span></div>
+    </div>
+    <p class="note">An agent is allowed exactly one tuple: this verb, on this resource, for this purpose, at this data class, within this limit, in this window, on behalf of this sponsor &mdash; and nothing else.</p>
+  </section>
+
+  <section>
+    <p class="section-label">Generators</p>
+    <h2>Per-system certificate generators</h2>
+    <p class="note">The orchestrator holds a generator for its own system, rooted from our subordinate CA. It mints worker certificates without coming back to us for each one.</p>
+    <table>
+      <tr><th>Level</th><th>Issuer</th><th>Holds</th></tr>
+      <tr><td>National root</td><td>the state</td><td>the trust anchor</td></tr>
+      <tr><td>Our subordinate CA</td><td>us</td><td>policy, ceremony and audit</td></tr>
+      <tr><td>Per-system generator</td><td>us, to the orchestrator</td><td>one system's namespace only</td></tr>
+      <tr><td>Worker certificate</td><td>the generator</td><td>seconds, derived scope</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <p class="section-label">Generators &middot; constraints</p>
+    <h2>What keeps a generator safe</h2>
+    <div class="states">
+      <div class="state"><b>Path length zero</b><span>a generator cannot create another generator</span></div>
+      <div class="state"><b>Name constrained</b><span>pinned to its own system's namespace</span></div>
+      <div class="state"><b>Attested first</b><span>the orchestrator proves itself before the generator unlocks</span></div>
+      <div class="state s4"><b>Issuance logged</b><span>every certificate it mints is signed into the log</span></div>
+      <div class="state s4"><b>Cascading revoke</b><span>revoke the generator, every worker it minted dies with it</span></div>
+      <div class="state s5"><b>Identity only</b><span>it issues who, never what they may do</span></div>
+    </div>
+    <p class="note">Delegating issuance widens the blast radius to every worker in that system. Path length, name constraint and cascading revocation are what keep it bounded &mdash; and scope still comes from the registry, never from the generator.</p>
+  </section>
+
+  <section>
+    <p class="section-label">Commercial</p>
+    <h2>How it is sold</h2>
+    <div class="states">
+      <div class="state"><b>What we sell</b><span>the right to issue under our root</span></div>
+      <div class="state"><b>How we charge</b><span>subscription, white-label or embedded</span></div>
+      <div class="state s4"><b>What we lead with</b><span>the registry nobody else holds</span></div>
+    </div>
+    <p class="note">The root is the permission, the CA is the volume, the registry is the lock-in.</p>
+  </section>
+
+  <footer>
+    <span>AI Agent Identity &amp; Certificate Issuer</span>
+    <span>Prepared December 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>

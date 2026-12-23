@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telco Product Catalogue</title>
+<meta name="description" content="Four core things a telco sells: processing power, bandwidth, storage and AI-based platforms, sold through two marketplaces.">
+<style>
+/* Layout concept: a mind map rendered as a page. Four numbered pillars, each with its branches as cards. One accent colour, icon per branch, minimal prose, no pricing. */:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --ink: #0d1520;
+  --ink-soft: #55616f;
+  --rule: #e1e7ef;
+  --accent: #1a56db;
+  --accent-wash: #eaf0fd;
+  --p1: #1a56db;
+  --p2: #0f766e;
+  --p3: #7c3aed;
+  --p4: #b45309;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1017;
+    --surface: #121a24;
+    --ink: #e9eff7;
+    --ink-soft: #9aa9bb;
+    --rule: #1f2b39;
+    --accent: #7ba3ff;
+    --accent-wash: #16233a;
+    --p1: #7ba3ff;
+    --p2: #4fd1c5;
+    --p3: #b794f6;
+    --p4: #f0b45f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1017;
+  --surface: #121a24;
+  --ink: #e9eff7;
+  --ink-soft: #9aa9bb;
+  --rule: #1f2b39;
+  --accent: #7ba3ff;
+  --accent-wash: #16233a;
+  --p1: #7ba3ff;
+  --p2: #4fd1c5;
+  --p3: #b794f6;
+  --p4: #f0b45f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding-inline: 24px;
+  padding-block: 64px 96px;
+}
+@media (max-width: 480px) {
+  .wrap { padding-inline: 18px; padding-block: 40px 64px; }
+}
+
+p { margin: 0; }
+a { color: var(--accent); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 5.4vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin: 0 0 16px;
+}
+.lede {
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.meta span { display: inline-flex; gap: 8px; }
+.meta b { font-weight: 500; color: var(--ink); }
+
+section { margin-top: 64px; }
+section > * + * { margin-top: 18px; }
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 27px;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+}
+
+.ico {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+
+.figure {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  padding: 24px 20px 16px;
+}
+.figure svg { display: block; width: 100%; height: auto; }
+.figure figcaption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+}
+.scroll-x { overflow-x: auto; }
+.scroll-x svg { min-width: 720px; }
+
+/* Pillar header */
+.pillar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--rule);
+}
+.pillar .badge {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #fff;
+  background: var(--p1);
+}
+.pillar.p2 .badge { background: var(--p2); }
+.pillar.p3 .badge { background: var(--p3); }
+.pillar.p4 .badge { background: var(--p4); }
+.pillar .ico { color: var(--p1); }
+.pillar.p2 .ico { color: var(--p2); }
+.pillar.p3 .ico { color: var(--p3); }
+.pillar.p4 .ico { color: var(--p4); }
+.pillar h2 { margin: 0; }
+.pillar .count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Branch cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.card {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  padding: 18px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+.card .top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.card .top .n {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.card p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  padding: 4px 8px;
+  border-radius: 2px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.chip.plain {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+.chip.bundle {
+  background: transparent;
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+}
+.tab-toggle {
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  padding: 5px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+.tab-toggle:hover { background: var(--accent-wash); }
+.points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.points li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--ink);
+}
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.statement {
+  max-width: 62ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.card.p1 .ico { color: var(--p1); }
+.card.p2 .ico { color: var(--p2); }
+.card.p3 .ico { color: var(--p3); }
+.card.p4 .ico { color: var(--p4); }
+
+.card.open {
+  border-style: dashed;
+  background: transparent;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+}
+.card.open .more {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  letter-spacing: 0.1em;
+}
+.card.open p { font-size: 13px; }
+
+footer {
+  margin-top: 64px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+</style>
+</head>
+<body>
+<script src="gate.js"></script>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Product catalogue</p>
+    <h1>Four things we sell</h1>
+    <p class="lede">Processing power, bandwidth, storage and AI-based platforms. Each pillar carries its own branches, sold through one of two marketplaces.</p>
+    <div class="meta">
+      <span><b>Pillars</b> 4</span>
+      <span><b>Branches</b> 18</span>
+      <span><b>Marketplaces</b> 2</span>
+      <span><b>Date</b> December 2026</span>
+    </div>
+  </header>
+
+  <section>
+    <p class="section-label">The map</p>
+    <h2>One catalogue, four pillars</h2>
+
+    <figure class="figure">
+      <div class="scroll-x">
+        <svg viewBox="0 0 900 420" role="img" aria-labelledby="mapTitle mapDesc">
+          <title id="mapTitle">Mind map of the catalogue: four pillars branching from one root</title>
+          <desc id="mapDesc">A root node branches into processing power with four branches, bandwidth with four, storage with three tiers, and AI-based platforms with seven plus an open slot.</desc>
+
+          <g>
+            <rect x="0" y="156" width="150" height="68" rx="4" fill="var(--ink)" stroke="none"/>
+            <text x="75" y="184" text-anchor="middle" font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="var(--bg)">Telco</text>
+            <text x="75" y="204" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="var(--bg)" opacity="0.75">CATALOGUE</text>
+          </g>
+
+          <g fill="none" stroke-width="1.6">
+            <path d="M150 190 C 210 190, 210 52, 270 52" stroke="var(--p1)"/>
+            <path d="M150 190 C 210 190, 210 140, 270 140" stroke="var(--p2)"/>
+            <path d="M150 190 C 210 190, 210 228, 270 228" stroke="var(--p3)"/>
+            <path d="M150 190 C 210 190, 210 328, 270 328" stroke="var(--p4)"/>
+          </g>
+
+          <g>
+            <rect x="270" y="24" width="200" height="56" rx="4" fill="var(--surface)" stroke="var(--p1)" stroke-width="1.4"/>
+            <text x="286" y="48" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="var(--p1)">01</text>
+            <text x="286" y="68" font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="var(--ink)">Processing power</text>
+          </g>
+          <g>
+            <rect x="270" y="112" width="200" height="56" rx="4" fill="var(--surface)" stroke="var(--p2)" stroke-width="1.4"/>
+            <text x="286" y="136" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="var(--p2)">02</text>
+            <text x="286" y="156" font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="var(--ink)">Bandwidth / speed</text>
+          </g>
+          <g>
+            <rect x="270" y="200" width="200" height="56" rx="4" fill="var(--surface)" stroke="var(--p3)" stroke-width="1.4"/>
+            <text x="286" y="224" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="var(--p3)">03</text>
+            <text x="286" y="244" font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="var(--ink)">Storage</text>
+          </g>
+          <g>
+            <rect x="270" y="300" width="200" height="56" rx="4" fill="var(--surface)" stroke="var(--p4)" stroke-width="1.4"/>
+            <text x="286" y="324" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="var(--p4)">04</text>
+            <text x="286" y="344" font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="var(--ink)">AI-based platforms</text>
+          </g>
+
+          <g fill="none" stroke-width="1.2" stroke-dasharray="3 3">
+            <path d="M470 52 H 520" stroke="var(--p1)"/>
+            <path d="M470 140 H 520" stroke="var(--p2)"/>
+            <path d="M470 228 H 520" stroke="var(--p3)"/>
+            <path d="M470 328 H 520" stroke="var(--p4)"/>
+          </g>
+
+          <g font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="12" fill="var(--ink-soft)">
+            <text x="530" y="25">GPU heavy compute</text>
+            <text x="530" y="43">GPU edge devices</text>
+            <text x="530" y="61">CPU low compute</text>
+            <text x="530" y="79">Quantum compute</text>
+
+            <text x="530" y="113">Dedicated high speed</text>
+            <text x="530" y="131">Dedicated standard speed</text>
+            <text x="530" y="149">Priority queue position</text>
+            <text x="530" y="167">Shared normal speed</text>
+
+            <text x="530" y="210">Hot tier</text>
+            <text x="530" y="228">Cold tier</text>
+            <text x="530" y="246">Archive tier</text>
+
+            <text x="530" y="274">Agentic AI</text>
+            <text x="530" y="292">AI security</text>
+            <text x="530" y="310">AI edge, fleet of devices</text>
+            <text x="530" y="328">AI agent identity and certificates</text>
+            <text x="530" y="346">AI discovery</text>
+            <text x="530" y="364">AI models as a service</text>
+            <text x="530" y="382">AI call center with triage</text>
+            <text x="530" y="400">etc.</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Four pillars, eighteen branches. Storage splits by tier, with sovereignty as a flag on all three.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="pillar p1">
+      <span class="badge">01</span>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg>
+      <h2>Processing power</h2>
+      <span class="count">4 branches</span>
+    </div>
+
+    <div class="cards">
+      <div class="card p1">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+          <h3>GPU for heavy compute</h3>
+          <span class="n">a</span>
+        </div>
+        <p>To create and learn models.</p>
+        <div class="chips">
+          <span class="chip plain">Startups</span>
+          <span class="chip plain">Developers</span>
+          <span class="chip plain">Students</span>
+          <span class="chip plain">Trainers</span>
+          <span class="chip plain">Researchers</span>
+          <span class="chip plain">Universities</span>
+          <span class="chip plain">AI labs</span>
+          <span class="chip plain">Data scientists</span>
+          <span class="chip plain">Enterprises</span>
+          <span class="chip plain">Government</span>
+          <span class="chip plain">Financial firms</span>
+          <span class="chip plain">Media studios</span>
+        </div>
+      </div>
+
+      <div class="card p1">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+          <h3>GPU for edge devices</h3>
+          <span class="n">b</span>
+        </div>
+        <p>GPU chips and IoT devices, computing on site, not in a data center.</p>
+        <div class="chips">
+          <span class="chip plain">Startups</span>
+          <span class="chip plain">Developers</span>
+          <span class="chip plain">Factories</span>
+          <span class="chip plain">Hospitals</span>
+          <span class="chip plain">Retail chains</span>
+          <span class="chip plain">Campuses</span>
+          <span class="chip plain">Ports</span>
+          <span class="chip plain">Mines</span>
+          <span class="chip plain">Utilities</span>
+          <span class="chip plain">Oil and gas</span>
+          <span class="chip plain">Logistics</span>
+          <span class="chip plain">Agriculture</span>
+          <span class="chip plain">Cities</span>
+          <span class="chip plain">Transport</span>
+          <span class="chip bundle">Sold only with the AI edge platform</span>
+        </div>
+      </div>
+
+      <div class="card p1">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+          <h3>CPU for low compute</h3>
+          <span class="n">c</span>
+        </div>
+        <p>Cloud-based application deployment.</p>
+        <div class="chips">
+          <span class="chip plain">Application teams</span>
+          <span class="chip plain">Startups</span>
+          <span class="chip plain">Developers</span>
+          <span class="chip plain">Students</span>
+          <span class="chip plain">Trainers</span>
+          <span class="chip plain">Researchers</span>
+          <span class="chip plain">Universities</span>
+          <span class="chip plain">Enterprises</span>
+          <span class="chip plain">Government</span>
+          <span class="chip plain">Financial firms</span>
+          <span class="chip plain">Media studios</span>
+          <span class="chip plain">SMBs</span>
+        </div>
+      </div>
+
+      <div class="card p1">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(120 12 12)"/></svg>
+          <h3>Quantum compute</h3>
+          <span class="n">d</span>
+        </div>
+        <p>Quantum processing capacity.</p>
+        <div class="chips">
+          <span class="chip plain">Research</span>
+          <span class="chip plain">Advanced teams</span>
+          <span class="chip plain">Universities</span>
+          <span class="chip plain">National labs</span>
+          <span class="chip plain">Government</span>
+          <span class="chip plain">Enterprises</span>
+          <span class="chip plain">Financial firms</span>
+          <span class="chip plain">Pharmaceuticals</span>
+          <span class="chip plain">Cryptography teams</span>
+          <span class="chip plain">Startups</span>
+          <span class="chip plain">Developers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pillar p2">
+      <span class="badge">02</span>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2.5-6 3.5 12 2.5-6H22"/></svg>
+      <h2>Bandwidth / speed</h2>
+      <span class="count">4 branches</span>
+    </div>
+
+    <div class="cards">
+      <div class="card p2">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+          <h3>Dedicated high speed network</h3>
+          <span class="n">a</span>
+        </div>
+        <p>Reserved speed, not shared with anyone else. Booked on demand by days. Certain, not probable.</p>
+        <div class="chips">
+          <span class="chip">Highest speed · 100–1,600 Gbps per site</span>
+          <span class="chip plain">Remote surgery</span>
+          <span class="chip plain">Frequency trading</span>
+          <span class="chip plain">Security</span>
+        </div>
+      </div>
+
+      <div class="card p2">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+          <h3>Dedicated standard speed network</h3>
+          <span class="n">b</span>
+        </div>
+        <p>Reserved speed, not shared with anyone else. Booked on demand by days. Certain, not probable.</p>
+        <div class="chips">
+          <span class="chip">High speed · 10–100 Gbps per site</span>
+          <span class="chip plain">Enterprise sites</span>
+          <span class="chip plain">Branch offices</span>
+        </div>
+      </div>
+
+      <div class="card p2">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M18 12l3 3-3 3"/></svg>
+          <h3>Priority queue position</h3>
+          <span class="n">c</span>
+        </div>
+        <p>One shared lane, split by priority. Served ahead of best-effort and behind reserved capacity. Ties broken by committed floor, then first booked.</p>
+        <div class="chips">
+          <span class="chip">Highest speed · 100–1,600 Gbps per site</span>
+          <span class="chip plain">Assured service</span>
+          <span class="chip plain">Peak hours</span>
+        </div>
+      </div>
+
+      <div class="card p2">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16"/><path d="M7 18v-5M12 18v-9M17 18v-3"/></svg>
+          <h3>Shared normal speed network</h3>
+          <span class="n">d</span>
+        </div>
+        <p>Standard speed, shared across users.</p>
+        <div class="chips">
+          <span class="chip">Standard speed · 1–10 Gbps per site</span>
+          <span class="chip plain">General use</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="statement">Four branches, three scarcities: two exclusive lanes booked by the day, one shared lane split by priority, and best-effort volume. The dedicated tiers sell certainty, the priority lane sells likelihood, shared sells price — and priority never overtakes reserved capacity.</p>
+  </section>
+
+  <section>
+    <div class="pillar p3">
+      <span class="badge">03</span>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+      <h2>Storage</h2>
+      <span class="count">3 branches</span>
+    </div>
+
+    <div class="cards">
+      <div class="card p3">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+          <h3>Hot tier</h3>
+          <span class="n">a</span>
+        </div>
+        <p>Low latency storage for live workloads.</p>
+        <div class="chips">
+          <span class="chip">Sovereign</span>
+          <span class="chip plain">Capacity</span>
+          <span class="chip plain">Operations</span>
+          <span class="chip plain">Egress</span>
+        </div>
+      </div>
+
+      <div class="card p3">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M12 3l-4 4M12 3l4 4"/><path d="M4 21h16"/></svg>
+          <h3>Cold tier</h3>
+          <span class="n">b</span>
+        </div>
+        <p>Storage for data kept but rarely read.</p>
+        <div class="chips">
+          <span class="chip">Sovereign</span>
+          <span class="chip plain">Capacity</span>
+          <span class="chip plain">Retrieval</span>
+          <span class="chip plain">Egress</span>
+        </div>
+      </div>
+
+      <div class="card p3">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="15" width="18" height="5" rx="1"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>
+          <h3>Archive tier</h3>
+          <span class="n">c</span>
+        </div>
+        <p>Long retention for records that must be kept.</p>
+        <div class="chips">
+          <span class="chip">Sovereign</span>
+          <span class="chip plain">Capacity</span>
+          <span class="chip plain">Retrieval</span>
+          <span class="chip plain">Egress</span>
+          <span class="chip plain">Minimum term</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pillar p4">
+      <span class="badge">04</span>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v5M11 13l-4.5 3.5M13 13l4.5 3.5"/></svg>
+      <h2>AI-based platforms</h2>
+      <span class="count">Industry agnostic platform</span>
+      <span class="count">7 branches, open</span>
+    </div>
+
+    <div class="cards">
+      <div class="card p4">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 12h.01M15 12h.01M9 16h6"/><path d="M12 3v4"/></svg>
+          <h3>Agentic AI platform</h3>
+          <span class="n">a</span>
+        </div>
+        <p>Agents that act on the customer's behalf. Priced by subscription. Delivered as white-labelled dedicated infrastructure in our cloud.</p>
+        <div class="chips">
+          <span class="chip">As a service</span>
+          <span class="chip">Marketplace</span>
+          <span class="chip">Subscription</span>
+          <span class="chip plain">White-labelled dedicated infra</span>
+        </div>
+      </div>
+
+      <div class="card p4">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3>AI security platform</h3>
+          <span class="n">b</span>
+        </div>
+        <p>IT security and AI security.</p>
+        <div class="chips">
+          <span class="chip">As a service</span>
+          <span class="chip">Marketplace</span>
+          <span class="chip">Subscription</span>
+          <span class="chip plain">White-labelled dedicated infra</span>
+        </div>
+      </div>
+
+      <div class="card p4">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="8" height="10" rx="1.5"/><rect x="14" y="4" width="8" height="10" rx="1.5"/><rect x="8" y="16" width="8" height="6" rx="1.5"/><path d="M10 9h4M12 14v2"/></svg>
+          <h3>AI edge platform</h3>
+          <span class="n">c</span>
+        </div>
+        <p>Fleet of device management.</p>
+        <div class="chips">
+          <span class="chip">Marketplace</span>
+          <span class="chip">Subscription</span>
+          <span class="chip plain">White-labelled dedicated infra</span>
+          <span class="chip bundle">Includes GPU chips and IoT devices</span>
+        </div>
+      </div>
+
+      <div class="card p4">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/><path d="M8 3.5L6 6M16 3.5L18 6"/></svg>
+          <h3>AI Agent Identity &amp; Certificate issuer</h3>
+          <span class="n">d</span>
+        </div>
+        <p>Issues identity and certificates to AI agents.</p>
+        <div class="chips">
+          <span class="chip">As a service</span>
+        </div>
+        <a class="tab-toggle" href="ai-agent-identity.html">How it is structured</a>
+      </div>
+
+      <div class="card p4">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/><path d="M8 11h6M11 8v6"/></svg>
+          <h3>AI discovery platform</h3>
+          <span class="n">e</span>
+        </div>
+        <p>Discovery of AI across the estate.</p>
+        <div class="chips">
+          <span class="chip">As a service</span>
+          <span class="chip">Marketplace</span>
+          <span class="chip">Subscription</span>
+          <span class="chip plain">White-labelled dedicated infra</span>
+        </div>
+      </div>
+
+      <div class="card p4">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <h3>AI models as a service</h3>
+          <span class="n">f</span>
+        </div>
+        <p>Ready models served from our infrastructure, no model build required. An aggregator routes each task to the right model.</p>
+        <div class="chips">
+          <span class="chip">As a service</span>
+          <span class="chip">Intelligent model router</span>
+          <span class="chip plain">Open models</span>
+          <span class="chip plain">Closed models</span>
+          <span class="chip plain">Vision models</span>
+          <span class="chip plain">Audio models</span>
+          <span class="chip plain">Language models</span>
+          <span class="chip plain">Embedding models</span>
+          <span class="chip plain">Speech models</span>
+          <span class="chip plain">Multimodal models</span>
+        </div>
+      </div>
+
+      <div class="card p4">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0116 0"/><rect x="2" y="13" width="4" height="7" rx="1.5"/><rect x="18" y="13" width="4" height="7" rx="1.5"/><path d="M20 20a3 3 0 01-3 3h-3"/></svg>
+          <h3>AI call center with triage</h3>
+          <span class="n">g</span>
+        </div>
+        <p>Answers, sorts and routes each contact to the right queue.</p>
+        <div class="chips">
+          <span class="chip">As a service</span>
+          <span class="chip">Marketplace</span>
+          <span class="chip">Subscription</span>
+          <span class="chip plain">White-labelled dedicated infra</span>
+          <span class="chip plain">Voice</span>
+          <span class="chip plain">Chat</span>
+          <span class="chip plain">Triage</span>
+          <span class="chip plain">Routing</span>
+        </div>
+      </div>
+
+      <div class="card open p4">
+        <div class="more">etc.</div>
+        <p>Open for more platform branches.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section>
+    <p class="section-label">Route to market</p>
+    <h2>Two marketplaces</h2>
+
+    <div class="cards">
+      <div class="card p4">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.5 11.5a2 2 0 01-2 1.5H7.5a2 2 0 01-2-1.5z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>
+          <h3>AI platform marketplace</h3>
+          <span class="n">1</span>
+        </div>
+        <p>Sells the AI-based platforms: agentic AI, AI security, AI edge, discovery and AI call center.</p>
+        <div class="chips">
+          <span class="chip">Platforms</span>
+          <span class="chip plain">Business and platform teams</span>
+        </div>
+      </div>
+
+      <div class="card p1">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+          <h3>Compute marketplace</h3>
+          <span class="n">2</span>
+        </div>
+        <p>Sells processing power, speed and storage on demand, the way RunPod does.</p>
+        <div class="chips">
+          <span class="chip">Compute</span>
+          <span class="chip plain">Per-second billing</span>
+          <span class="chip plain">On-demand GPU pods</span>
+          <span class="chip plain">Serverless endpoints</span>
+          <span class="chip plain">Persistent volumes</span>
+          <span class="chip plain">Template and container deploy</span>
+          <span class="chip plain">Multi-GPU clusters</span>
+          <span class="chip plain">Multi-node training</span>
+          <span class="chip plain">High-speed interconnect</span>
+          <span class="chip plain">Developers, startups, students</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Discussion</p>
+    <h2>Do we hold sovereignty over the closed model companies?</h2>
+
+    <p class="statement">Closed model companies deploy their models on our infrastructure, serve the UAE only with data and inference kept in country, and pay us for GPU usage on a monthly subscription, subsidised to keep the deployment in country — the model stays theirs, the silicon and the site stay ours, and because serving the UAE requires in-country compute, we own the route to that market.</p>
+  </section>
+
+  <footer>
+    <span>Telco Product Catalogue</span>
+    <span>Prepared December 2026</span>
+  </footer>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
