@@ -441,7 +441,7 @@ footer {
     <p class="note">Every playbook, or group of playbooks, declares which of these six it serves and sets a measurable target for each. Not all six apply to every playbook.</p>
     <table>
       <tr><th>Dimension</th><th>Question</th><th>Measured as</th><th>Formula</th></tr>
-      <tr><td>Revenue</td><td>did it generate or protect revenue</td><td>attributed revenue, conversion, retained accounts</td><td>contracted share of attributed outcome</td></tr>
+      <tr><td>Revenue</td><td>did it generate or protect revenue</td><td>revenue on served accounts, conversion, retained accounts</td><td>(revenue per account after &minus; before) &times; served accounts</td></tr>
       <tr><td>Cost</td><td>did it reduce optional cost</td><td>cost per transaction, hours removed, rework avoided</td><td>(handle time + rework + QA share) &times; loaded rate + escalation + licence share</td></tr>
       <tr><td>Adoption</td><td>did it improve digital adoption</td><td>digital share, active users, channel shift</td><td>(digital share after &minus; before) &times; transactions</td></tr>
       <tr><td>Compliance</td><td>did it satisfy a regulatory obligation</td><td>control evidenced, audit finding closed, SLA met</td><td>(findings before &minus; after) &times; cost per finding</td></tr>
@@ -464,7 +464,7 @@ footer {
       <tr><td>QA share</td><td>checking cost the task incurs</td><td>sampling rate &times; checker time</td></tr>
       <tr><td>Licence share</td><td>per-task amortisation of the seat the human needed</td><td>licence cost &divide; tasks per month</td></tr>
     </table>
-    <p class="note">The price is capped by the baseline of the dimension being claimed: the customer always pays less than the manual cost, and we never price below our own. Two cases have no baseline &mdash; a new task with no manual predecessor prices cost-plus, and a revenue playbook prices as a contracted share of attributed outcome. Re-baselining happens only at renewal or a playbook version bump.</p>
+    <p class="note">The price is capped by the baseline of the dimension being claimed: the customer always pays less than the manual cost, and we never price below our own. A revenue playbook works the same way: its baseline is the revenue per account on the accounts it will serve, frozen at registration, and its price stays below the uplift it proves. One case has no baseline &mdash; a new task with no manual predecessor prices cost-plus. Re-baselining happens only at renewal or a playbook version bump.</p>
   </section>
 
   <footer>
