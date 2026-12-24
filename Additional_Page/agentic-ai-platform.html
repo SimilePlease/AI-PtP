@@ -448,7 +448,6 @@ footer {
       <tr><td>Sustainability</td><td>is it durable</td><td>run cost per task trend, model efficiency</td><td>(run cost per task before &minus; after) &times; volume</td></tr>
       <tr><td>Velocity</td><td>did it make things faster</td><td>cycle time, time-to-decision, queue age</td><td>(cycle time before &minus; after) &times; volume</td></tr>
     </table>
-    <p class="note">Run criteria decide billing; value criteria are reported per period. You bill on the run, and report the six dimensions so the playbook's value is visible at renewal. In the delta formulas, before is the dimension's baseline frozen at registration and after is the reporting period; time components are converted to hours at the loaded rate. Revenue has no delta: its events are counted where they close, on the run.</p>
   </section>
 
   <section>
@@ -465,6 +464,19 @@ footer {
       <tr><td>Licence share</td><td>per-task amortisation of the seat the human needed</td><td>licence cost &divide; tasks per month</td></tr>
     </table>
     <p class="note">The price is capped by the baseline of the dimension being claimed: the customer always pays less than the manual cost, and we never price below our own. A revenue playbook caps the same way: its price stays below the value of the events its runs close, and it carries no baseline. One case has no baseline &mdash; a new task with no manual predecessor prices cost-plus. Re-baselining happens only at renewal or a playbook version bump.</p>
+  </section>
+
+  <section>
+    <p class="section-label">Charging &middot; price</p>
+    <h2>How it is priced</h2>
+    <table>
+      <tr><th>Component</th><th>What it is</th><th>Margin</th></tr>
+      <tr><td>W $ setup</td><td>one time, per customer</td><td>at cost</td></tr>
+      <tr><td>X $ subscription</td><td>monthly</td><td>at cost</td></tr>
+      <tr><td>Y $ per playbook</td><td>a playbook property, set at registration with the tier</td><td>margin</td></tr>
+      <tr><td>Z % of playbook value</td><td>a share of the value the playbook proves</td><td>margin</td></tr>
+    </table>
+    <p class="note">One playbook workflow can have multiple values: Z applies to the sum across the dimensions it serves. Setup and subscription recover cost; the margin lives in Y and Z.</p>
   </section>
 
   <footer>
