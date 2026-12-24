@@ -544,14 +544,13 @@ footer {
     <p class="section-label">Charging &middot; price</p>
     <h2>How it is priced</h2>
     <table>
-      <tr><th>Component</th><th>What it is</th><th>Margin</th></tr>
-      <tr><td>W $ setup</td><td>one time, per customer</td><td>at cost</td></tr>
-      <tr><td>X $ subscription</td><td>monthly</td><td>at cost</td></tr>
-      <tr><td>Y $ per playbook</td><td>a playbook property, set at registration with the tier</td><td>margin</td></tr>
-      <tr><td>Z % of playbook value</td><td>a share of the value the playbook proves</td><td>margin</td></tr>
+      <tr><th>Component</th><th>What it is</th><th>Margin</th><th>Example</th></tr>
+      <tr><td>W $ setup</td><td>one time, per customer</td><td>at cost</td><td>25,000, one-time</td></tr>
+      <tr><td>X $ subscription</td><td>monthly</td><td>at cost</td><td>4,000 a month &rarr; 12,000 for the quarter</td></tr>
+      <tr><td>Y $ per playbook</td><td>a playbook property, set at registration with the tier</td><td>margin</td><td>2,000 at the Standard tier, for the quarter</td></tr>
+      <tr><td>Z % of playbook value</td><td>a share of the value the playbook proves</td><td>margin</td><td>15% of 280,000 proved = 42,000</td></tr>
     </table>
-    <p class="note">One playbook workflow can have multiple values: Z applies to the sum across the dimensions it serves. Setup and subscription recover cost; the margin lives in Y and Z.</p>
-    <p class="note">Example, one quarter, illustrative numbers: the setup is W = 25,000 and the subscription X = 4,000 a month. A playbook registered at the Standard tier carries Y = 2,000. In the quarter it runs 30,000 tasks &mdash; its baseline puts the manual cost at 8 a task and the run costs 2, so the cost dimension proves 180,000 &mdash; and it closes 400 renewal events worth 250 each, another 100,000. Z = 15% of the 280,000 proved = 42,000. The quarter bill is 12,000 + 2,000 + 42,000, plus the one-time 25,000: 81,000 against 280,000 of value.</p>
+    <p class="note">The example, one quarter, illustrative numbers: the playbook runs 30,000 tasks &mdash; its baseline puts the manual cost at 8 a task and the run costs 2, so the cost dimension proves 180,000 &mdash; and it closes 400 renewal events worth 250 each, another 100,000; together 280,000 of value. The quarter bill is 12,000 + 2,000 + 42,000, plus the one-time 25,000: 81,000 against 280,000 of value.</p>
   </section>
 
   <section>
