@@ -488,7 +488,28 @@ footer {
   </section>
 
   <section>
-    <p class="section-label">Charging</p>
+    <p class="section-label">Charging &middot; price</p>
+    <h2>Where the bill comes from</h2>
+    <figure class="figure">
+      <svg viewBox="0 0 1000 190" role="img" aria-label="One bill split into four parts">
+        <rect x="20" y="30" width="960" height="100" rx="8" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <text x="500" y="165" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="var(--ink-soft)" letter-spacing="1">ONE QUARTERLY BILL</text>
+        <line x1="260" y1="30" x2="260" y2="130" stroke="var(--accent)" stroke-width="1.5"/>
+        <line x1="500" y1="30" x2="500" y2="130" stroke="var(--accent)" stroke-width="1.5"/>
+        <line x1="740" y1="30" x2="740" y2="130" stroke="var(--accent)" stroke-width="1.5"/>
+        <g font-family="ui-monospace, Menlo, monospace">
+          <text x="140" y="70" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="600">Setup</text>
+          <text x="140" y="95" text-anchor="middle" font-size="12" fill="var(--ink-soft)">W &middot; one time</text>
+          <text x="380" y="70" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="600">Subscription</text>
+          <text x="380" y="95" text-anchor="middle" font-size="12" fill="var(--ink-soft)">X &middot; monthly</text>
+          <text x="620" y="70" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="600">Playbook completion</text>
+          <text x="620" y="95" text-anchor="middle" font-size="12" fill="var(--ink-soft)">Y &middot; per playbook, on completion</text>
+          <text x="870" y="70" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="600">Playbook value</text>
+          <text x="870" y="95" text-anchor="middle" font-size="12" fill="var(--ink-soft)">Z &middot; share of proven value</text>
+        </g>
+      </svg>
+      <figcaption>One bill, four parts: two at cost, two as margin. The tier section that follows prices the third part; the six dimensions price the fourth.</figcaption>
+    </figure>
     <h2>Pricing Tiers by playbook</h2>
     <p class="note">A playbook is registered once with its tier, and every run of it bills at that tier. The customer cannot reclassify a task after the fact, because the classification was fixed when the playbook was approved.</p>
     <table>
