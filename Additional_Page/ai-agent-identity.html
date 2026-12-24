@@ -247,7 +247,7 @@ footer {
 
   <a class="back" href="telco-product-catalogue.html">&#8592; Catalogue</a>
 
-  <p class="eyebrow">Pillar 04 &middot; Branch d</p>
+  <p class="eyebrow">Pillar 04 &middot; Branch f</p>
   <h1>AI Agent Identity &amp; Certificate Issuer</h1>
   <p class="lede">Every agent that acts needs to be known, and every action it takes needs to be provable. This is how the two are held together.</p>
 
@@ -273,7 +273,7 @@ footer {
     <p class="section-label">Architecture</p>
     <h2>Four layers</h2>
     <table>
-      <tr><td>Trust root</td><td>the anchor every certificate chains to &mdash; ours, or a national root we sit under</td></tr>
+      <tr><td>Trust root</td><td>the anchor every certificate chains to &mdash; us, the national root</td></tr>
       <tr><td>Issuing CA</td><td>signs agent certificates</td></tr>
       <tr><td>Identity registry</td><td>agent, owner, purpose and scope, held as the record of truth</td></tr>
       <tr><td>Enforcement point</td><td>mutual TLS and token checks at every call, in the customer's gateway</td></tr>
@@ -351,11 +351,11 @@ footer {
   <section>
     <p class="section-label">Generators</p>
     <h2>Per-system certificate generators</h2>
-    <p class="note">The orchestrator holds a generator for its own system, rooted from our subordinate CA. It mints worker certificates without coming back to us for each one.</p>
+    <p class="note">The orchestrator holds a generator for its own system, rooted from our root. It mints worker certificates without coming back to us for each one.</p>
     <table>
       <tr><th>Level</th><th>Issuer</th><th>Holds</th></tr>
-      <tr><td>National root</td><td>the state</td><td>the trust anchor</td></tr>
-      <tr><td>Our subordinate CA</td><td>us</td><td>policy, ceremony and audit</td></tr>
+      <tr><td>National root</td><td>us</td><td>the trust anchor</td></tr>
+      <tr><td>Subordinate CA</td><td>us, to others</td><td>policy, ceremony and audit</td></tr>
       <tr><td>Per-system generator</td><td>us, to the orchestrator</td><td>one system's namespace only</td></tr>
       <tr><td>Worker certificate</td><td>the generator</td><td>seconds, derived scope</td></tr>
     </table>
