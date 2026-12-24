@@ -308,7 +308,7 @@ footer {
 
   <section>
     <p class="section-label">Architecture</p>
-    <h2>How the platform is put together</h2>
+    <h2>Thirteen components, three zones</h2>
 
     <details class="arch-toggle">
       <summary>Show the architecture</summary>
@@ -453,7 +453,7 @@ footer {
           </g>
         </svg>
       </div>
-      <figcaption>Three zones and one external system. The orchestrator calls any capability in the runtime panel, in any order &mdash; nothing inside it is a step after another. Six cross-cutting concerns run in the band beneath.</figcaption>
+      <figcaption>Three zones, one external system. The orchestrator calls any capability in the runtime panel in any order &mdash; nothing inside it is a step after another. Six cross-cutting concerns run beneath them all.</figcaption>
     </figure>
     </details>
   </section>
@@ -461,14 +461,15 @@ footer {
   <section>
     <p class="section-label">Charging &middot; why</p>
     <h2>Charged by outcome, not by tokens</h2>
+    <p class="note">Every meter measures something. The question is whether the thing it measures is the thing you bought.</p>
     <table>
       <tr><th></th><th>Outcome-based</th><th>Token-based</th></tr>
-      <tr><td>Unit of charge</td><td>what the run did: a closed case, a cleared check, a renewal saved</td><td>what the model consumed; the same task can burn ten times the tokens and deliver nothing</td></tr>
+      <tr><td>Unit of charge</td><td>what the run finished: a case closed, a check cleared, a renewal saved. The names change by industry; the shape does not</td><td>what the model consumed; the same task can burn ten times the tokens and finish nothing</td></tr>
       <tr><td>Customer's unit</td><td>the invoice is already in value: closed cases, renewals saved &mdash; the same unit its baseline and the six dimensions use</td><td>a unit only the vendor counts; the customer has to work out what the burn was worth themselves</td></tr>
-      <tr><td>Price stability</td><td>fixed by the tier and the baseline; the platform chooses the models, so model drift is the platform's problem</td><td>drifts with the model mix: new models, longer contexts, routing changes</td></tr>
-      <tr><td>What is priced</td><td>the whole task: orchestration, tools, connectors, guardrails, human review</td><td>only the model; the run around it is invisible to the meter</td></tr>
+      <tr><td>Price stability</td><td>fixed by the tier and the baseline; the platform picks the models, so model drift is the platform's problem to absorb</td><td>drifts with the model mix: new models, longer contexts, routing changes &mdash; repriced on the customer's bill</td></tr>
+      <tr><td>What is priced</td><td>the whole task: orchestration, tools, connectors, guardrails, human review</td><td>only the model; the machinery around it is invisible to the meter</td></tr>
       <tr><td>Incentives</td><td>earns only when the run reaches its last step and the matrix passes; a failed run is not billed</td><td>earns when the agent flails; the longer it struggles, the more it bills</td></tr>
-      <tr><td>Role of tokens</td><td>cost of goods: they set the floor under W, X, Y and Z</td><td>the price itself, exposing the customer to the platform's own costs</td></tr>
+      <tr><td>Role of tokens</td><td>cost of goods: they set the floor under W, X, Y and Z</td><td>the price itself, handing the platform's costs to the customer</td></tr>
     </table>
     <p class="note">What the platform takes on in exchange: heavy runs and failed runs burn compute the invoice cannot recover, so the usage risk sits with the platform, not the customer. The setup and subscription cover the platform's cost every month; the playbook layer on top is margin.</p>
   </section>
