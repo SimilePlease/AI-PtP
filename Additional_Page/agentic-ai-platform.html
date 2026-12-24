@@ -416,14 +416,15 @@ footer {
   <section>
     <p class="section-label">Charging &middot; why</p>
     <h2>Charged by outcome, not by tokens</h2>
-    <ul class="bullets">
-      <li>Tokens measure what a model consumed. An outcome measures what the run did. The same task can burn ten times the tokens and deliver nothing, or close a renewal on a handful. Billing the burn bills the effort; billing the outcome bills the result.</li>
-      <li>Tokens are the vendor's unit, not the customer's. A customer buys closed cases, cleared checks, renewals saved &mdash; the same unit its baseline and the six dimensions are measured in. The invoice needs no translation into value.</li>
-      <li>Token prices drift with the model mix: new models, longer contexts, routing changes. The outcome price is fixed by the tier and the baseline, and the platform chooses the models behind it, so the drift is the platform's problem, not the customer's.</li>
-      <li>A run is more than a model: orchestration, tools, connectors, guardrails, human review. A token meter cannot see them; the run prices the whole task.</li>
-      <li>Incentives: a token meter earns when the agent flails. An outcome meter earns only when the run reaches its last step and the matrix passes &mdash; a failed run is not billed.</li>
-      <li>Tokens stay inside the platform as cost of goods: they set the floor under W, X, Y and Z. They are never the price itself.</li>
-    </ul>
+    <table>
+      <tr><th></th><th>Outcome-based</th><th>Token-based</th></tr>
+      <tr><td>Unit of charge</td><td>what the run did: a closed case, a cleared check, a renewal saved</td><td>what the model consumed; the same task can burn ten times the tokens and deliver nothing</td></tr>
+      <tr><td>Customer's unit</td><td>the same unit its baseline and the six dimensions are measured in; the invoice needs no translation into value</td><td>the vendor's unit; the customer must translate burn into value themselves</td></tr>
+      <tr><td>Price stability</td><td>fixed by the tier and the baseline; the platform chooses the models, so model drift is the platform's problem</td><td>drifts with the model mix: new models, longer contexts, routing changes</td></tr>
+      <tr><td>What is priced</td><td>the whole task: orchestration, tools, connectors, guardrails, human review</td><td>only the model; the run around it is invisible to the meter</td></tr>
+      <tr><td>Incentives</td><td>earns only when the run reaches its last step and the matrix passes; a failed run is not billed</td><td>earns when the agent flails; the longer it struggles, the more it bills</td></tr>
+      <tr><td>Role of tokens</td><td>cost of goods: they set the floor under W, X, Y and Z</td><td>the price itself, exposing the customer to the platform's own costs</td></tr>
+    </table>
   </section>
 
   <section>
