@@ -414,6 +414,19 @@ footer {
   </section>
 
   <section>
+    <p class="section-label">Charging &middot; why</p>
+    <h2>Charged by outcome, not by tokens</h2>
+    <ul class="bullets">
+      <li>Tokens measure what a model consumed. An outcome measures what the run did. The same task can burn ten times the tokens and deliver nothing, or close a renewal on a handful. Billing the burn bills the effort; billing the outcome bills the result.</li>
+      <li>Tokens are the vendor's unit, not the customer's. A customer buys closed cases, cleared checks, renewals saved &mdash; the same unit its baseline and the six dimensions are measured in. The invoice needs no translation into value.</li>
+      <li>Token prices drift with the model mix: new models, longer contexts, routing changes. The outcome price is fixed by the tier and the baseline, and the platform chooses the models behind it, so the drift is the platform's problem, not the customer's.</li>
+      <li>A run is more than a model: orchestration, tools, connectors, guardrails, human review. A token meter cannot see them; the run prices the whole task.</li>
+      <li>Incentives: a token meter earns when the agent flails. An outcome meter earns only when the run reaches its last step and the matrix passes &mdash; a failed run is not billed.</li>
+      <li>Tokens stay inside the platform as cost of goods: they set the floor under W, X, Y and Z. They are never the price itself.</li>
+    </ul>
+  </section>
+
+  <section>
     <p class="section-label">Charging</p>
     <h2>Pricing Tiers by playbook</h2>
     <p class="note">A playbook is registered once with its tier, and every run of it bills at that tier. The customer cannot reclassify a task after the fact, because the classification was fixed when the playbook was approved.</p>
