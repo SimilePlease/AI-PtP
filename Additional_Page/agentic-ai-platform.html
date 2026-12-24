@@ -293,8 +293,7 @@ footer {
       <li>A token meter pays the agent to keep trying. The longer it struggles, the higher the bill.</li>
       <li>The customer cannot tell what the spend bought. The bill arrives in a unit the business does not use.</li>
       <li>Token prices move whenever the model mix moves &mdash; a new model, a longer context, a routing change.</li>
-      <li>A price nobody can verify is a price nobody can approve.</li>
-      <li>What the buyer will sign off on is a price their own records can confirm.</li>
+      <li>A price nobody can verify is a price nobody can approve &mdash; and buyers approve only what their own records confirm.</li>
     </ul>
   </section>
 
@@ -302,7 +301,7 @@ footer {
     <p class="section-label">Context</p>
     <h2>Current approaches</h2>
     <ul class="bullets">
-      <li><b>Token metering.</b> Today's default. It bills the model's consumption &mdash; blind to the orchestration, tools, guardrails and human review around it &mdash; on a unit that drifts with the model mix.</li>
+      <li><b>Token metering.</b> Today's default. It bills what the model consumes and nothing else &mdash; the run around the model stays off the books.</li>
       <li><b>Infrastructure subscription.</b> Platforms sell shared or dedicated capacity. That prices the hardware and says nothing about the work.</li>
       <li><b>The gap.</b> No current approach links what a run costs to what it is worth. This paper supplies the missing link: the playbook, its success matrix, its baseline.</li>
     </ul>
@@ -468,7 +467,7 @@ footer {
       <tr><th></th><th>Outcome-based</th><th>Token-based</th></tr>
       <tr><td>Unit of charge</td><td>what the run finished: a case closed, a check cleared, a renewal saved. The names change by industry; the shape does not</td><td>what the model consumed; the same task can burn ten times the tokens and finish nothing</td></tr>
       <tr><td>Customer's unit</td><td>the invoice is already in value: closed cases, renewals saved &mdash; the same unit its baseline and the six dimensions use</td><td>a unit only the vendor counts; the customer has to work out what the burn was worth themselves</td></tr>
-      <tr><td>Price stability</td><td>fixed by the tier and the baseline; the platform picks the models, so model drift is the platform's problem to absorb</td><td>drifts with the model mix: new models, longer contexts, routing changes &mdash; repriced on the customer's bill</td></tr>
+      <tr><td>Price stability</td><td>fixed by the tier and the baseline; the platform picks the models, so model drift is the platform's problem to absorb</td><td>drifts with the model mix &mdash; repriced on the customer's bill</td></tr>
       <tr><td>What is priced</td><td>the whole task: orchestration, tools, connectors, guardrails, human review</td><td>only the model; the machinery around it is invisible to the meter</td></tr>
       <tr><td>Incentives</td><td>earns only when the run reaches its last step and the matrix passes; a failed run is not billed</td><td>earns when the agent flails; the longer it struggles, the more it bills</td></tr>
       <tr><td>Role of tokens</td><td>cost of goods: they set the floor under W, X, Y and Z</td><td>the price itself, handing the platform's costs to the customer</td></tr>
@@ -494,7 +493,7 @@ footer {
     <p class="section-label">Charging &middot; success matrix alignment</p>
     <h2>The matrix is frozen and linked to the playbook</h2>
     <ul class="bullets">
-      <li>Frozen once approved: the matrix is a playbook property, and any change needs a new version and a commercial approver.</li>
+      <li>Frozen with the playbook: the matrix is a playbook property, and any change needs a new version and a commercial approver.</li>
     </ul>
   </section>
 
