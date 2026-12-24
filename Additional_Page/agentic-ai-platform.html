@@ -425,6 +425,7 @@ footer {
       <tr><td>Incentives</td><td>earns only when the run reaches its last step and the matrix passes; a failed run is not billed</td><td>earns when the agent flails; the longer it struggles, the more it bills</td></tr>
       <tr><td>Role of tokens</td><td>cost of goods: they set the floor under W, X, Y and Z</td><td>the price itself, exposing the customer to the platform's own costs</td></tr>
     </table>
+    <p class="note">What the platform takes on in exchange: heavy runs and failed runs burn compute the invoice cannot recover, so the usage risk sits with the platform, not the customer. The setup and subscription cover the platform's cost every month; the playbook layer on top is margin.</p>
   </section>
 
   <section>
@@ -477,7 +478,7 @@ footer {
       <tr><td>QA share</td><td>checking cost the task incurs</td><td>sampling rate &times; checker time</td></tr>
       <tr><td>Licence share</td><td>per-task amortisation of the seat the human needed</td><td>licence cost &divide; tasks per month</td></tr>
     </table>
-    <p class="note">The price is capped by the baseline of the dimension being claimed: the customer always pays less than the manual cost, and we never price below our own. A revenue playbook caps the same way: its price stays below the value of the events its runs close, and it carries no baseline. One case has no baseline &mdash; a new task with no manual predecessor prices cost-plus. Re-baselining happens only at renewal or a playbook version bump.</p>
+    <p class="note">The price is capped by the baseline of the dimension being claimed: the customer always pays less than the manual cost, and we never price below our own. A revenue playbook caps the same way: its price stays below the value of the events its runs close, and it carries no baseline. One case has no baseline &mdash; a new task with no manual predecessor prices cost-plus, and after three to four runs its provisional baseline is set from those runs and it joins the normal cap. Re-baselining happens only at renewal or a playbook version bump.</p>
   </section>
 
   <section>
