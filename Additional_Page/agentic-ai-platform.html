@@ -202,6 +202,9 @@ figcaption {
   font-size: 12px;
   color: var(--ink-soft);
 }
+.arch-toggle summary { cursor: pointer; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 4px; display: inline-block; font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; color: var(--accent); user-select: none; }
+.arch-toggle summary:hover { background: var(--accent-wash); }
+.arch-toggle[open] summary { margin-bottom: 12px; }
 
 .cards {
   display: grid;
@@ -307,7 +310,9 @@ footer {
     <p class="section-label">Architecture</p>
     <h2>How the platform is put together</h2>
 
-    <figure class="figure">
+    <details class="arch-toggle">
+      <summary>Show the architecture</summary>
+      <figure class="figure">
       <div class="scroll-x">
         <svg viewBox="0 0 1060 800" role="img" aria-labelledby="archTitle archDesc">
           <title id="archTitle">Agentic AI Charging Strategy architecture</title>
@@ -450,6 +455,7 @@ footer {
       </div>
       <figcaption>Three zones and one external system. The orchestrator calls any capability in the runtime panel, in any order &mdash; nothing inside it is a step after another. Six cross-cutting concerns run in the band beneath.</figcaption>
     </figure>
+    </details>
   </section>
 
   <section>
