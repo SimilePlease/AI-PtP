@@ -259,10 +259,49 @@ footer {
   <p class="lede">Agents that act on the customer's behalf, assembled from thirteen components and run inside the country.</p>
 
   <div class="meta">
+    <span><b>Author</b> Parag Kudtarkar</span>
+    <span><b>Date</b> December 2026</span>
     <span><b>Components</b> 13</span>
     <span><b>Zones</b> 3</span>
     <span><b>Cross-cutting</b> 6</span>
   </div>
+
+  <section>
+    <p class="section-label">Executive summary</p>
+    <h2>The problem, the findings, the approach</h2>
+    <ul class="bullets">
+      <li><b>The problem.</b> Agentic AI is billed on consumption. A token meter cannot be checked against value, and it drifts with every model change.</li>
+      <li><b>Key findings.</b> The playbook is the unit that can be billed honestly: its success is defined and frozen before the first run, its value is measured from the customer's own records across six dimensions, and its price is fixed by the tier and the baseline.</li>
+      <li><b>Recommended approach.</b> Charge the playbook by verified outcome &mdash; W setup and X subscription at cost, Y per playbook and Z percent of proven value as margin &mdash; run shared or dedicated, without touching the playbook economics.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="section-label">Introduction</p>
+    <h2>Background and purpose</h2>
+    <ul class="bullets">
+      <li><b>Background.</b> Telcos sell processing power, bandwidth and storage. Agents now run business tasks on top; this platform supplies their runtime &mdash; thirteen components from API gateway to model serving &mdash; inside the country.</li>
+      <li><b>Purpose.</b> Define the charging strategy for those agents: what is billed, when, at what price, and how the customer verifies it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="section-label">Problem statement</p>
+    <h2>The issue this paper addresses</h2>
+    <ul class="bullets">
+      <li>What is the unit of billing for agentic work? Token meters bill effort, misalign incentives, and leave the customer to work out what the spend was worth. A price that cannot be checked cannot be approved: the CFO signs only what the customer's own records can verify.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="section-label">Context</p>
+    <h2>Current approaches</h2>
+    <ul class="bullets">
+      <li><b>Token metering.</b> Today's default: bills the model's consumption, invisible to the orchestration, tools, guardrails and review around it, and priced on a unit that drifts with the model mix.</li>
+      <li><b>Infrastructure subscription.</b> Platforms sell shared or dedicated capacity; that prices the hardware and says nothing about the work.</li>
+      <li><b>The gap.</b> No current approach links what a run costs to what it is worth. That link &mdash; playbook, success matrix, baseline &mdash; is what this paper defines.</li>
+    </ul>
+  </section>
 
   <section>
     <p class="section-label">Architecture</p>
